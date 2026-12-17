@@ -2,12 +2,11 @@
 // the current navigation state.
 // Wraps the app shell (navbar, sidebar) once the user is authenticated.
 import { useState } from 'react'
-import { AuthProvider, useAuth } from './context/AuthContext'
+import { useAuth } from './context/AuthContext'
 import { DarkModeProvider } from './context/DarkModeContext'
 import { Sidebar } from './components/Sidebar'
 import { Navbar } from './components/NavBar'
 import { Login } from './pages/Login'
-import { Maintenance } from './pages/Maintenance'
 import { Home } from './pages/Home'
 import { Products } from './pages/Products'
 import { Suppliers } from './pages/Suppliers'
@@ -37,11 +36,7 @@ const ACCESO_DENEGADO = (
   </div>
 )
 
-// Temporary maintenance mode while production backend hosting (Railway) is restored.
-// Set VITE_MAINTENANCE_MODE=false (or change to false) once the API is back online.
-const MAINTENANCE_MODE = import.meta.env.VITE_MAINTENANCE_MODE !== 'false'
-
-function AuthenticatedApp() {
+function App() {
   const { user, loading } = useAuth()
   const [currentPage, setCurrentPage] = useState('home')
 
@@ -124,18 +119,6 @@ function AuthenticatedApp() {
         </div>
       </div>
     </DarkModeProvider>
-  )
-}
-
-function App() {
-  if (MAINTENANCE_MODE) {
-    return <Maintenance />
-  }
-
-  return (
-    <AuthProvider>
-      <AuthenticatedApp />
-    </AuthProvider>
   )
 }
 
